@@ -4,7 +4,7 @@
 
 | 子级目录 | 项目范围 |
 | :--- | :--- |
-| *(待按需登记，如 `backend`)* | *(填写该子级对应的模块、代码路径或职责边界)* |
+| `framework` | `cera` 极简 QQ 机器人核心框架模块（`cera/`：CLI `-m` 启动入口、Profile `module/` 动态加载、`msgin`/`msgout`/`msgsys` 三消息总线、优先级调度管道与 `add_*` 回调注册 API） |
 
 ---
 
