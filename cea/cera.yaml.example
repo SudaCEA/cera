@@ -1,0 +1,13 @@
+modules:
+  console:
+    verbose_events:
+      # qq.* 仅匹配两段事件名；qq.message.* / qq.send.* 为三段事件，使用 qq.** 匹配全部 qq 命名空间事件
+      - "qq.**"       # 无前缀默认监听 Bus.IN（qq.message.group / qq.message.c2c 等）
+      - "out:qq.**"   # 显式监听 Bus.OUT（qq.send.group / qq.send.c2c 等）
+
+  qq_message_botpy:
+    appid: ""                        # 留空时回退读取环境变量 CEA_QQ_BOTPY_APPID
+    secret: ""                       # 留空时回退读取环境变量 CEA_QQ_BOTPY_SECRET
+    on_missing_credentials: "skip"   # "skip"（缺失凭证打 WARNING 并跳过网关）| "error"（立即报错）
+    is_sandbox: false                # true 时接入沙箱网关 sandbox.api.sgroup.qq.com
+    timeout: 10                      # BotHttp 请求超时时间（正整数，单位：秒）
