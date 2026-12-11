@@ -1,0 +1,32 @@
+[build-system]
+requires = ["setuptools>=68.0"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "cera"
+version = "0.1.0"
+description = "Minimalist, domain-agnostic async plugin and three-bus event pipeline framework."
+requires-python = ">=3.13"
+dependencies = [
+    "PyYAML>=6.0",
+]
+
+[project.optional-dependencies]
+console = [
+    "prompt-toolkit>=3.0",
+]
+qq-botpy = [
+    "qq-botpy>=1.2.1",
+]
+dev = [
+    "pytest>=8.0",
+    "pytest-asyncio>=0.24",
+]
+
+[tool.setuptools.packages.find]
+include = ["cera*"]
+
+[tool.pytest.ini_options]
+asyncio_mode = "auto"
+asyncio_default_fixture_loop_scope = "function"
+testpaths = ["tests"]

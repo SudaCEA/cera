@@ -1,0 +1,24 @@
+# Byte-compiled / optimized / DLL files
+__pycache__/
+*.py[cod]
+*$py.class
+
+# Packaging / build
+build/
+dist/
+*.egg-info/
+
+# Virtual environments
+.venv/
+
+# Test & tool caches
+.pytest_cache/
+.mypy_cache/
+.ruff_cache/
+
+# Profile local config (may contain credentials; copy from cea/cera.yaml.example)
+cea/cera.yaml
+
+# Profile runtime persistent data
+cea/data/*
+!cea/data/.gitkeep
