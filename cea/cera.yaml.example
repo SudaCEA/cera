@@ -78,3 +78,36 @@ modules:
 
     # 可选控制台调试命令（默认关闭；依赖 console 模块注册 "console.input"）
     console_commands: false          # true 时注册 /dsh help|status|reconnect|new|sessions|use|close|cancel|ask
+
+  suda_notice:
+    # 苏州大学公文/通知站点抓取 + Playwright A4 PDF 渲染模块。
+    # 依赖可选分组：pip install -e ".[suda-notice]"（aiohttp + playwright），
+    # 首次还需执行 python -m playwright install chromium。
+
+    # 抓取站点配置
+    site_root: "http://file.suda.edu.cn"   # 站点根 URL（默认苏州大学公文网）
+    kinds: [2]                             # 监控栏目：1=校内通知 | 2=学校发文 | 3=学术报告（兼容单个整数）
+    request_timeout: 20.0                  # 单次 HTTP 抓取超时秒数（正数）
+    user_agent: "Mozilla/5.0 (compatible; CEABot/0.2; suda-notice)"
+
+    # 定时检查计划（空列表 [] 表示不启定时巡检，仅作为按需 Provider 使用）
+    schedule_times: []                     # 例如 ["09:00", "15:00", "21:00"]（24 小时制 HH:MM）
+    timezone: "local"                      # "local" | "UTC" | IANA 时区名（如 "Asia/Shanghai"）
+    run_on_startup: false                  # true：启动完成后立即执行一轮检查（首次会建基线）
+
+    # 增量投递与记账控制
+    max_per_run: 5                         # 单栏目单轮最多发布条数；0 表示不限制（失败条不占名额）
+    dry_run: false                         # true：照常抓取/解析/渲染 PDF，但不发布 notice.new，仅写日志
+    auto_mark: true                        # true：发布 notice.new 后自动记账；false：需下游调用 notice/ack 记账
+
+    # PDF 渲染控制
+    render_pdf: true                       # 是否用 Playwright 渲染 A4 PDF（false 时跳过浏览器渲染）
+    pdf_timeout: 60.0                      # 单条 PDF 渲染超时秒数（正数）
+
+    # 持久化路径（留空默认落在 Profile 数据目录：<profile>/data/suda_notice/）
+    # 显式填写时必须为绝对路径或以 ~ 开头（拒绝相对路径，拒绝 POSIX 下的 ~\... 与 ~user/...）
+    db_path: ""                            # 默认 <profile>/data/suda_notice/notices.db
+    pdf_dir: ""                            # 默认 <profile>/data/suda_notice/pdfs
+
+    # 可选控制台调试指令（默认关闭；依赖 console 模块注册 "console.input"）
+    console_commands: false                # true 时注册 /notice help|status|check|list|fetch|pdf|recent

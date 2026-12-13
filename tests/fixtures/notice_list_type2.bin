@@ -1,0 +1,626 @@
+
+
+
+
+
+
+
+
+
+<!DOCTYPE HTML PUBLIC "-//W3C//DTD HTML 4.01 Transitional//EN">
+<html>
+<head>
+<title>学校发文</title><meta http-equiv="Content-Type" content="text/html; charset=gb2312">
+<META HTTP-EQUIV="pragma" CONTENT="no-cache"> 
+<META HTTP-EQUIV="Cache-Control" CONTENT="no-cache, must-revalidate"> 
+<link href="/defaultroot/skin/2012skin_blue/style_s.css" rel="stylesheet" type="text/css" />
+<script language="javascript" src="/defaultroot/js/js.js"></script>
+<script language=javascript src="/defaultroot/custom_form/datetime/datetime_check.js"></script>
+<script language=javascript src="/defaultroot/custom_form/datetime/datetime_select.js"></script>
+
+<style>
+
+</style>
+
+<script language="JavaScript" type="text/javascript"> 
+<!-- 
+		var patrn=/^[ ]*[0]*[1-9][0-9]*[ ]*$/;
+ 
+		var gdCtrl = new Object();
+		var goSelectTag = new Array();
+		var gcGray = "#808080";
+		var gcToggle = "#ffff00";
+		var gcBG = "#cccccc";
+ 
+		var gdCurDate = new Date();
+		var giYear = gdCurDate.getFullYear();
+		var giMonth = gdCurDate.getMonth()+1;
+		var giDay = gdCurDate.getDate();
+		var gMonths = new Array("一月","二月","三月","四月","五月","六月","七月","八月","九月","十月","十一月","十二月");
+		//initCalendar();
+
+</script>
+ 
+<script language="JavaScript" type="text/javascript"> 
+
+</script>
+</head>
+<body text="#000000" bgcolor="#FFFFFF" leftmargin="0" topmargin="0" marginwidth="0" marginheight="0">
+ 
+<form method="post" action="" name="_forportlet">
+<table border="0" cellspacing="0" cellpadding="0" width="920" align="center">
+<tr><td>
+<TABLE style="BACKGROUND-COLOR:#f2edeb" height=105 cellSpacing=0 cellPadding=0 width=100% border=0>
+        <TBODY>
+        <TR>
+          <TD align=middle width=263 rowSpan=2>
+             <B><FONT face=华文行楷 color=#2080a0 size=7>学校发文</FONT> </B>
+          </TD>
+
+          <TD align=middle colSpan=4 height=33>			
+			<TABLE style="TEXT-ALIGN: center" cellSpacing=0 cellPadding=0 border=0>
+              <TBODY>
+              <TR>
+                <TD align=middle width=120 nowrap="nowrap"><A href="/defaultroot/SInformAction.do?action=init&type=1" target="_self">
+                 <B><FONT face=楷体_GB2312 color=#2080a0 size=4>校内通知</FONT></B> </A> 
+                </TD>
+                <TD align=middle width=120 nowrap="nowrap"><A href="/defaultroot/SInformAction.do?action=init&type=2" target="_self">
+                   <B><FONT face=楷体_GB2312 color=#2080a0 size=4>学校发文</FONT></B></A> 
+                </TD>
+               <TD align=middle width=120 nowrap="nowrap" style="display:none;"><A href="/defaultroot/SInformAction.do?action=init&type=3" target="_self">
+                   <B><font face=楷体_GB2312 color=#2080a0 size="4">学术报告</font></B></A> 
+                </TD>
+               <TD align=middle width=130 nowrap="nowrap"><A href="http://202.195.128.68/fawen.htm" target="_blank">
+                   <B><FONT face=楷体_GB2312 color=red size=4>历史发文</FONT></B></A> 
+                </TD>
+                <TD width=30></TD></TR></TBODY>
+			</TABLE>
+		 </TD>
+          <TD align=left colSpan=3 height=33 nowrap="nowrap"><FONT color=green size=2>
+            <SCRIPT language=JavaScript>                      
+       		d = new Date();                               
+       		switch (d.getDay()) {	                      
+       		  case 0:   strweek="日";                     
+       		  	    break;                            
+       		  case 1:   strweek="一";                     
+       		  	    break;	                      
+       		  case 2:   strweek="二";                     
+       		  	    break;                            
+       		  case 3:   strweek="三";                     
+       		  	    break;                            
+           	  case 4:   strweek="四";                     
+           	  	    break;                            
+           	  case 5:   strweek="五";                     
+       	            break;                                    
+              case 6:   strweek="六";                         
+               	    break;                                    
+                       }                                      
+                document.write("2026年"+(d.getMonth()+1)+"月"+d.getDate()+"日"+" 星期"+ strweek); 
+            </SCRIPT>                                         
+            </FONT></TD>                                      
+     </TR>
+
+
+        <TR>
+          <TD align=middle colSpan=7 height=70>
+            <TABLE style="BORDER-RIGHT: lightgrey 2px solid; BORDER-TOP: lightgrey 2px solid; FONT-SIZE: 12px; 
+             BORDER-LEFT: lightgrey 2px solid; WIDTH: 650px; COLOR: green; BORDER-BOTTOM: lightgrey 1px solid" cellSpacing=0 cellPadding=0>
+              <TBODY>
+              <TR>
+                <TD style="WIDTH: 80px" nowrap="nowrap">开始日期：</TD>
+                <TD><font size="2"> </font><font size="2">
+<input name="s_date" size=13 onclick="setDay(this);" value="" readonly class="input"></font><font size="2"> </font></TD>
+                <TD style="WIDTH: 70px" nowrap="nowrap">结束日期： </TD>
+                <TD> 
+<input  size=13 name="e_date" readonly onclick="setDay(this);" value=""> </TD>
+                <TD style="WIDTH: 70px" nowrap="nowrap">编号：</TD>
+                <TD>
+<input name="f_org" value="" size=20 class="input"> </TD>
+                <TD style="WIDTH: 80px">&nbsp;
+                </TD></TR>
+				 <TR>
+                 <TD style="WIDTH: 80px" nowrap="nowrap">标题：</TD>
+                 <TD colSpan=5> 
+<input name="tt" value="" size=77 class="input"> </TD>
+                 <TD style="WIDTH: 80px"></TD>
+               </TR>
+               <TR>
+                 <TD style="WIDTH: 80px" nowrap="nowrap">全文检索：</TD>
+                 <TD colSpan=5> 
+<input name="all_text" value="" size=77 class="input" title="如有多个搜索条件，请以空格隔开。"> </TD>
+                 <TD style="WIDTH: 80px"><INPUT class=ButtonCss style="WIDTH:60px; POSITION: relative" type=button value=查询 onclick="searchT('2');"></TD>
+               </TR>
+      </TABLE></td></tr>
+	  </table>
+</td></tr>
+<tr valign="top"><td class="sepline" width="100%"><img src="/icons/ecblank.gif" border="0" height="1" width="1"></td></tr>
+<tr valign="top"><td style="BACKGROUND:url('/defaultroot/gov/bc3.jpg') no-repeat right bottom;">
+   <TABLE style="COLOR: #333333; POSITION: relative; BORDER-COLLAPSE: collapse" cellSpacing=0 cellPadding=4 border=0 width="100%">
+      <TR style="height:30px;FONT-WEIGHT: normal; COLOR: green; BACKGROUND-COLOR: lightgrey">
+          
+		  <TH scope=col width="15%" align="center">日期</TH>
+		  <TH scope=col width="15%" align="center">编号</TH>
+          <TH scope=col width="55%" align="center">标题</TH>
+          <TH scope=col width="15%" align="center">发布人</TH>
+		   
+      </TR>
+
+	 
+			
+				
+
+
+	
+		 <TR style="FONT-WEIGHT: normal;">
+          <td  class="listTableLine222" align="center" nowrap>2026-12-10</td>
+		  <td  class="listTableLine222" nowrap>苏大委教师〔2026〕3号</td>
+          <td  class="listTableLine222"><a target="_blank" id="a_1" style="cursor:hand;" href="/defaultroot/public/download/download.jsp?verifyCode=7ED068A050FileName00&FileName=1796288913908_last.pdf&name=%E5%85%B3%E4%BA%8E%E5%8D%B0%E5%8F%91%E3%80%8A%E8%8B%8F%E5%B7%9E%E5%A4%A7%E5%AD%A6%E5%B8%88%E5%BE%B7%E5%A4%B1%E8%8C%83%E8%A1%8C%E4%B8%BA%E5%A4%84%E7%90%86%E5%8A%9E%E6%B3%95%E3%80%8B%E7%9A%84%E9%80%9A%E7%9F%A5.pdf&path=information" onclick="javascript:this.style.color='#666666';document.cookie='XSWJ41088517=41088517';" title="关于印发《苏州大学师德失范行为处理办法》的通知">关于印发《苏州大学师德失范行为处理办法》的通知</a></td>
+          <td  class="listTableLine222" align="center">黄雪彬</td>
+		  <script language="javascript">
+		   //document.getElementById("a_1").href=encodeURI("/defaultroot/download.jsp?verifyCode=7ED068A050FileName00&FileName=关于印发《苏州大学师德失范行为处理办法》的通知.pdf&name=1796288913908_last.pdf&path=information");
+		  </script>
+        </TR>
+		   
+     
+
+				
+
+
+	
+		 <TR style="FONT-WEIGHT: normal;">
+          <td  class="listTableLine222" align="center" nowrap>2026-12-08</td>
+		  <td  class="listTableLine222" nowrap>苏大委组〔2026〕128号</td>
+          <td  class="listTableLine222"><a target="_blank" id="a_2" style="cursor:hand;" href="/defaultroot/public/download/download.jsp?verifyCode=298B5D3AE6FileName00&FileName=1796285682222_last.pdf&name=%E5%85%B3%E4%BA%8E%E4%B9%94%E6%96%B9%E6%AF%85%E7%AD%89%E5%90%8C%E5%BF%97%E8%AF%95%E7%94%A8%E6%9C%9F%E6%BB%A1%E6%AD%A3%E5%BC%8F%E4%BB%BB%E8%81%8C%E7%9A%84%E9%80%9A%E7%9F%A5.pdf&path=information" onclick="javascript:this.style.color='#666666';document.cookie='XSWJ41076838=41076838';" title="关于乔方毅等同志试用期满正式任职的通知">关于乔方毅等同志试用期满正式任职的通知</a></td>
+          <td  class="listTableLine222" align="center">黄雪彬</td>
+		  <script language="javascript">
+		   //document.getElementById("a_2").href=encodeURI("/defaultroot/download.jsp?verifyCode=298B5D3AE6FileName00&FileName=关于乔方毅等同志试用期满正式任职的通知.pdf&name=1796285682222_last.pdf&path=information");
+		  </script>
+        </TR>
+		   
+     
+
+				
+
+
+	
+		 <TR style="FONT-WEIGHT: normal;">
+          <td  class="listTableLine222" align="center" nowrap>2026-12-08</td>
+		  <td  class="listTableLine222" nowrap>苏大任〔2026〕98号</td>
+          <td  class="listTableLine222"><a target="_blank" id="a_3" style="cursor:hand;" href="/defaultroot/public/download/download.jsp?verifyCode=F64A7B720EFileName00&FileName=1796285312267_last.pdf&name=%E5%85%B3%E4%BA%8E%E9%82%B5%E4%BA%9A%E8%8A%B3%E7%AD%89%E5%90%8C%E5%BF%97%E8%AF%95%E7%94%A8%E6%9C%9F%E6%BB%A1%E6%AD%A3%E5%BC%8F%E4%BB%BB%E8%81%8C%E7%9A%84%E9%80%9A%E7%9F%A5.pdf&path=information" onclick="javascript:this.style.color='#666666';document.cookie='XSWJ41076835=41076835';" title="关于邵亚芳等同志试用期满正式任职的通知">关于邵亚芳等同志试用期满正式任职的通知</a></td>
+          <td  class="listTableLine222" align="center">黄雪彬</td>
+		  <script language="javascript">
+		   //document.getElementById("a_3").href=encodeURI("/defaultroot/download.jsp?verifyCode=F64A7B720EFileName00&FileName=关于邵亚芳等同志试用期满正式任职的通知.pdf&name=1796285312267_last.pdf&path=information");
+		  </script>
+        </TR>
+		   
+     
+
+				
+
+
+	
+		 <TR style="FONT-WEIGHT: normal;">
+          <td  class="listTableLine222" align="center" nowrap>2026-12-08</td>
+		  <td  class="listTableLine222" nowrap>苏大教〔2026〕100号</td>
+          <td  class="listTableLine222"><a target="_blank" id="a_4" style="cursor:hand;" href="/defaultroot/public/download/download.jsp?verifyCode=07DDAACE84FileName00&FileName=1796534148554_last.pdf&name=%E5%85%B3%E4%BA%8E%E5%85%AC%E5%B8%83%E8%8B%8F%E5%B7%9E%E5%A4%A7%E5%AD%A6%E7%AC%AC%E4%BA%8C%E5%B1%8A%E5%85%A8%E5%9B%BD%E6%95%99%E6%9D%90%E5%BB%BA%E8%AE%BE%E5%A5%96%E8%8E%B7%E5%A5%96%E9%A1%B9%E7%9B%AE%E7%9A%84%E9%80%9A%E7%9F%A5.pdf&path=information" onclick="javascript:this.style.color='#666666';document.cookie='XSWJ41072924=41072924';" title="关于公布苏州大学第二届全国教材建设奖获奖项目的通知">关于公布苏州大学第二届全国教材建设奖获奖项目的通知</a></td>
+          <td  class="listTableLine222" align="center">李玉</td>
+		  <script language="javascript">
+		   //document.getElementById("a_4").href=encodeURI("/defaultroot/download.jsp?verifyCode=07DDAACE84FileName00&FileName=关于公布苏州大学第二届全国教材建设奖获奖项目的通知.pdf&name=1796534148554_last.pdf&path=information");
+		  </script>
+        </TR>
+		   
+     
+
+				
+
+
+	
+		 <TR style="FONT-WEIGHT: normal;">
+          <td  class="listTableLine222" align="center" nowrap>2026-12-08</td>
+		  <td  class="listTableLine222" nowrap>苏大研〔2026〕55号</td>
+          <td  class="listTableLine222"><a target="_blank" id="a_5" style="cursor:hand;" href="/defaultroot/public/download/download.jsp?verifyCode=C6A95FC7A5FileName00&FileName=1796112214613_last.pdf&name=%E5%85%B3%E4%BA%8E%E5%85%AC%E5%B8%832026%E5%B9%B4%E8%8B%8F%E5%B7%9E%E5%A4%A7%E5%AD%A6%E7%A0%94%E7%A9%B6%E7%94%9F%E6%95%99%E5%AD%A6%E6%88%90%E6%9E%9C%E5%A5%96%E8%8E%B7%E5%A5%96%E9%A1%B9%E7%9B%AE%E7%9A%84%E9%80%9A%E7%9F%A5.pdf&path=information" onclick="javascript:this.style.color='#666666';document.cookie='XSWJ41072824=41072824';" title="关于公布2026年苏州大学研究生教学成果奖获奖项目的通知">关于公布2026年苏州大学研究生教学成果奖获奖项目的通知</a></td>
+          <td  class="listTableLine222" align="center">李玉</td>
+		  <script language="javascript">
+		   //document.getElementById("a_5").href=encodeURI("/defaultroot/download.jsp?verifyCode=C6A95FC7A5FileName00&FileName=关于公布2026年苏州大学研究生教学成果奖获奖项目的通知.pdf&name=1796112214613_last.pdf&path=information");
+		  </script>
+        </TR>
+		   
+     
+
+				
+
+
+	
+		 <TR style="FONT-WEIGHT: normal;">
+          <td  class="listTableLine222" align="center" nowrap>2026-12-08</td>
+		  <td  class="listTableLine222" nowrap>苏大研〔2026〕54号</td>
+          <td  class="listTableLine222"><a target="_blank" id="a_6" style="cursor:hand;" href="/defaultroot/public/download/download.jsp?verifyCode=8128E96283FileName00&FileName=1796112529265_last.pdf&name=%E5%85%B3%E4%BA%8E%E5%85%AC%E5%B8%83%E8%8B%8F%E5%B7%9E%E5%A4%A7%E5%AD%A62026%E5%B9%B4%E6%B1%9F%E8%8B%8F%E7%9C%81%E7%A0%94%E7%A9%B6%E7%94%9F%E6%95%99%E8%82%B2%E6%95%99%E5%AD%A6%E6%94%B9%E9%9D%A9%E8%AF%BE%E9%A2%98%E7%BB%93%E9%A2%98%E7%BB%93%E6%9E%9C%E7%9A%84%E9%80%9A%E7%9F%A5.pdf&path=information" onclick="javascript:this.style.color='#666666';document.cookie='XSWJ41072810=41072810';" title="关于公布苏州大学2026年江苏省研究生教育教学改革课题结题结果的通知">关于公布苏州大学2026年江苏省研究生教育教学改革课题结题结果的通知</a></td>
+          <td  class="listTableLine222" align="center">李玉</td>
+		  <script language="javascript">
+		   //document.getElementById("a_6").href=encodeURI("/defaultroot/download.jsp?verifyCode=8128E96283FileName00&FileName=关于公布苏州大学2026年江苏省研究生教育教学改革课题结题结果的通知.pdf&name=1796112529265_last.pdf&path=information");
+		  </script>
+        </TR>
+		   
+     
+
+				
+
+
+	
+		 <TR style="FONT-WEIGHT: normal;">
+          <td  class="listTableLine222" align="center" nowrap>2026-11-30</td>
+		  <td  class="listTableLine222" nowrap>苏大任〔2026〕97号</td>
+          <td  class="listTableLine222"><a target="_blank" id="a_7" style="cursor:hand;" href="/defaultroot/public/download/download.jsp?verifyCode=7AEAA0A6BAFileName00&FileName=1795084246096_last.pdf&name=%E5%85%B3%E4%BA%8E%E5%91%A8%E7%8E%A5%E5%90%8C%E5%BF%97%E5%85%8D%E8%81%8C%E7%9A%84%E9%80%9A%E7%9F%A5.pdf&path=information" onclick="javascript:this.style.color='#666666';document.cookie='XSWJ41030120=41030120';" title="关于周玥同志免职的通知">关于周玥同志免职的通知</a></td>
+          <td  class="listTableLine222" align="center">黄雪彬</td>
+		  <script language="javascript">
+		   //document.getElementById("a_7").href=encodeURI("/defaultroot/download.jsp?verifyCode=7AEAA0A6BAFileName00&FileName=关于周玥同志免职的通知.pdf&name=1795084246096_last.pdf&path=information");
+		  </script>
+        </TR>
+		   
+     
+
+				
+
+
+	
+		 <TR style="FONT-WEIGHT: normal;">
+          <td  class="listTableLine222" align="center" nowrap>2026-11-26</td>
+		  <td  class="listTableLine222" nowrap>苏大委〔2026〕174号</td>
+          <td  class="listTableLine222"><a target="_blank" id="a_8" style="cursor:hand;" href="/defaultroot/public/download/download.jsp?verifyCode=3EA996998DFileName00&FileName=1795051383437_last.pdf&name=%E5%85%B3%E4%BA%8E%E8%B4%BE%E6%96%87%E7%94%9F%E5%90%8C%E5%BF%97%E4%BB%BB%E8%81%8C%E7%9A%84%E9%80%9A%E7%9F%A5.pdf&path=information" onclick="javascript:this.style.color='#666666';document.cookie='XSWJ41015296=41015296';" title="关于贾文生同志任职的通知">关于贾文生同志任职的通知</a></td>
+          <td  class="listTableLine222" align="center">黄雪彬</td>
+		  <script language="javascript">
+		   //document.getElementById("a_8").href=encodeURI("/defaultroot/download.jsp?verifyCode=3EA996998DFileName00&FileName=关于贾文生同志任职的通知.pdf&name=1795051383437_last.pdf&path=information");
+		  </script>
+        </TR>
+		   
+     
+
+				
+
+
+	
+		 <TR style="FONT-WEIGHT: normal;">
+          <td  class="listTableLine222" align="center" nowrap>2026-11-26</td>
+		  <td  class="listTableLine222" nowrap>苏大任〔2026〕96号</td>
+          <td  class="listTableLine222"><a target="_blank" id="a_9" style="cursor:hand;" href="/defaultroot/public/download/download.jsp?verifyCode=D4B901A9C0FileName00&FileName=1795051248387_last.pdf&name=%E5%85%B3%E4%BA%8E%E8%B4%BE%E6%96%87%E7%94%9F%E5%90%8C%E5%BF%97%E4%BB%BB%E8%81%8C%E7%9A%84%E9%80%9A%E7%9F%A5.pdf&path=information" onclick="javascript:this.style.color='#666666';document.cookie='XSWJ41015253=41015253';" title="关于贾文生同志任职的通知">关于贾文生同志任职的通知</a></td>
+          <td  class="listTableLine222" align="center">黄雪彬</td>
+		  <script language="javascript">
+		   //document.getElementById("a_9").href=encodeURI("/defaultroot/download.jsp?verifyCode=D4B901A9C0FileName00&FileName=关于贾文生同志任职的通知.pdf&name=1795051248387_last.pdf&path=information");
+		  </script>
+        </TR>
+		   
+     
+
+				
+
+
+	
+		 <TR style="FONT-WEIGHT: normal;">
+          <td  class="listTableLine222" align="center" nowrap>2026-11-26</td>
+		  <td  class="listTableLine222" nowrap>苏大任〔2026〕95号</td>
+          <td  class="listTableLine222"><a target="_blank" id="a_10" style="cursor:hand;" href="/defaultroot/public/download/download.jsp?verifyCode=9BFD391233FileName00&FileName=1795084838710_last.pdf&name=%E5%85%B3%E4%BA%8E%E5%B4%94%E5%AD%90%E7%92%90%E7%AD%89%E5%90%8C%E5%BF%97%E8%AF%95%E7%94%A8%E6%9C%9F%E6%BB%A1%E6%AD%A3%E5%BC%8F%E4%BB%BB%E8%81%8C%E7%9A%84%E9%80%9A%E7%9F%A5.pdf&path=information" onclick="javascript:this.style.color='#666666';document.cookie='XSWJ41015245=41015245';" title="关于崔子璐等同志试用期满正式任职的通知">关于崔子璐等同志试用期满正式任职的通知</a></td>
+          <td  class="listTableLine222" align="center">黄雪彬</td>
+		  <script language="javascript">
+		   //document.getElementById("a_10").href=encodeURI("/defaultroot/download.jsp?verifyCode=9BFD391233FileName00&FileName=关于崔子璐等同志试用期满正式任职的通知.pdf&name=1795084838710_last.pdf&path=information");
+		  </script>
+        </TR>
+		   
+     
+
+				
+
+
+	
+		 <TR style="FONT-WEIGHT: normal;">
+          <td  class="listTableLine222" align="center" nowrap>2026-11-26</td>
+		  <td  class="listTableLine222" nowrap>苏大委组〔2026〕124号</td>
+          <td  class="listTableLine222"><a target="_blank" id="a_11" style="cursor:hand;" href="/defaultroot/public/download/download.jsp?verifyCode=5A1520DC45FileName00&FileName=1795085033928_last.pdf&name=%E5%85%B3%E4%BA%8E%E5%BC%A0%E5%AA%9B%E5%AA%9B%E7%AD%89%E5%90%8C%E5%BF%97%E8%AF%95%E7%94%A8%E6%9C%9F%E6%BB%A1%E6%AD%A3%E5%BC%8F%E4%BB%BB%E8%81%8C%E7%9A%84%E9%80%9A%E7%9F%A5.pdf&path=information" onclick="javascript:this.style.color='#666666';document.cookie='XSWJ41015241=41015241';" title="关于张媛媛等同志试用期满正式任职的通知">关于张媛媛等同志试用期满正式任职的通知</a></td>
+          <td  class="listTableLine222" align="center">黄雪彬</td>
+		  <script language="javascript">
+		   //document.getElementById("a_11").href=encodeURI("/defaultroot/download.jsp?verifyCode=5A1520DC45FileName00&FileName=关于张媛媛等同志试用期满正式任职的通知.pdf&name=1795085033928_last.pdf&path=information");
+		  </script>
+        </TR>
+		   
+     
+
+				
+
+
+	
+		 <TR style="FONT-WEIGHT: normal;">
+          <td  class="listTableLine222" align="center" nowrap>2026-11-26</td>
+		  <td  class="listTableLine222" nowrap>苏大任〔2026〕94号</td>
+          <td  class="listTableLine222"><a target="_blank" id="a_12" style="cursor:hand;" href="/defaultroot/public/download/download.jsp?verifyCode=30CEA345BCFileName00&FileName=1795515893425_last.pdf&name=%E5%85%B3%E4%BA%8E%E8%8A%AE%E9%9B%AA%E5%90%8C%E5%BF%97%E5%85%8D%E8%81%8C%E7%9A%84%E9%80%9A%E7%9F%A5.pdf&path=information" onclick="javascript:this.style.color='#666666';document.cookie='XSWJ41015233=41015233';" title="关于芮雪同志免职的通知">关于芮雪同志免职的通知</a></td>
+          <td  class="listTableLine222" align="center">黄雪彬</td>
+		  <script language="javascript">
+		   //document.getElementById("a_12").href=encodeURI("/defaultroot/download.jsp?verifyCode=30CEA345BCFileName00&FileName=关于芮雪同志免职的通知.pdf&name=1795515893425_last.pdf&path=information");
+		  </script>
+        </TR>
+		   
+     
+
+				
+
+
+	
+		 <TR style="FONT-WEIGHT: normal;">
+          <td  class="listTableLine222" align="center" nowrap>2026-11-26</td>
+		  <td  class="listTableLine222" nowrap>苏大人〔2026〕35号</td>
+          <td  class="listTableLine222"><a target="_blank" id="a_13" style="cursor:hand;" href="/defaultroot/public/download/download.jsp?verifyCode=4BABF68874FileName00&FileName=1795401738789_last.pdf&name=%E5%85%B3%E4%BA%8E%E5%85%AC%E5%B8%832026%E5%B9%B4%E8%8B%8F%E5%B7%9E%E5%A4%A7%E5%AD%A6%E2%80%9C%E4%BB%B2%E8%8B%B1%E9%9D%92%E5%B9%B4%E5%AD%A6%E8%80%85%E2%80%9D%E5%85%A5%E9%80%89%E5%90%8D%E5%8D%95%E7%9A%84%E9%80%9A%E7%9F%A5.pdf&path=information" onclick="javascript:this.style.color='#666666';document.cookie='XSWJ41014287=41014287';" title="关于公布2026年苏州大学“仲英青年学者”入选名单的通知">关于公布2026年苏州大学“仲英青年学者”入选名单的通知</a></td>
+          <td  class="listTableLine222" align="center">李玉</td>
+		  <script language="javascript">
+		   //document.getElementById("a_13").href=encodeURI("/defaultroot/download.jsp?verifyCode=4BABF68874FileName00&FileName=关于公布2026年苏州大学“仲英青年学者”入选名单的通知.pdf&name=1795401738789_last.pdf&path=information");
+		  </script>
+        </TR>
+		   
+     
+
+				
+
+
+	
+		 <TR style="FONT-WEIGHT: normal;">
+          <td  class="listTableLine222" align="center" nowrap>2026-11-25</td>
+		  <td  class="listTableLine222" nowrap>苏大科技〔2026〕49号</td>
+          <td  class="listTableLine222"><a target="_blank" id="a_14" style="cursor:hand;" href="/defaultroot/public/download/download.jsp?verifyCode=CDA900BB98FileName00&FileName=1795416104309_last.pdf&name=%E5%85%B3%E4%BA%8E%E6%88%90%E7%AB%8B%E8%8B%8F%E5%B7%9E%E5%A4%A7%E5%AD%A6%E2%80%94%E5%8D%97%E4%BA%AC%E5%8D%A1%E6%96%87%E6%80%9D%E6%A3%80%E6%B5%8B%E6%8A%80%E6%9C%AF%E6%9C%89%E9%99%90%E5%85%AC%E5%8F%B8%E5%8D%8F%E5%90%8C%E5%88%9B%E6%96%B0%E4%B8%AD%E5%BF%83%E5%92%8C%E4%BA%BA%E5%91%98%E8%81%98%E4%BB%BB%E7%9A%84%E9%80%9A%E7%9F%A5.pdf&path=information" onclick="javascript:this.style.color='#666666';document.cookie='XSWJ41006252=41006252';" title="关于成立苏州大学—南京卡文思检测技术有限公司协同创新中心和人员聘任的通知">关于成立苏州大学—南京卡文思检测技术有限公司协同创新中心和人员聘任的通知</a></td>
+          <td  class="listTableLine222" align="center">李玉</td>
+		  <script language="javascript">
+		   //document.getElementById("a_14").href=encodeURI("/defaultroot/download.jsp?verifyCode=CDA900BB98FileName00&FileName=关于成立苏州大学—南京卡文思检测技术有限公司协同创新中心和人员聘任的通知.pdf&name=1795416104309_last.pdf&path=information");
+		  </script>
+        </TR>
+		   
+     
+
+				
+
+
+	
+		 <TR style="FONT-WEIGHT: normal;">
+          <td  class="listTableLine222" align="center" nowrap>2026-11-24</td>
+		  <td  class="listTableLine222" nowrap>苏大社科〔2026〕21号</td>
+          <td  class="listTableLine222"><a target="_blank" id="a_15" style="cursor:hand;" href="/defaultroot/public/download/download.jsp?verifyCode=DD89EC7FF1FileName00&FileName=1794993646831_last.pdf&name=%E5%85%B3%E4%BA%8E%E5%BF%83%E7%90%86%E4%B8%8E%E8%A1%8C%E4%B8%BA%E7%A7%91%E5%AD%A6%E7%A0%94%E7%A9%B6%E4%B8%AD%E5%BF%83%E6%9B%B4%E5%90%8D%E5%8F%8A%E7%9B%B8%E5%85%B3%E4%BA%BA%E5%91%98%E8%81%98%E4%BB%BB%E7%9A%84%E9%80%9A%E7%9F%A5.pdf&path=information" onclick="javascript:this.style.color='#666666';document.cookie='XSWJ40996025=40996025';" title="关于心理与行为科学研究中心更名及相关人员聘任的通知">关于心理与行为科学研究中心更名及相关人员聘任的通知</a></td>
+          <td  class="listTableLine222" align="center">李玉</td>
+		  <script language="javascript">
+		   //document.getElementById("a_15").href=encodeURI("/defaultroot/download.jsp?verifyCode=DD89EC7FF1FileName00&FileName=关于心理与行为科学研究中心更名及相关人员聘任的通知.pdf&name=1794993646831_last.pdf&path=information");
+		  </script>
+        </TR>
+		   
+     
+
+				
+
+
+	
+		 <TR style="FONT-WEIGHT: normal;">
+          <td  class="listTableLine222" align="center" nowrap>2026-11-19</td>
+		  <td  class="listTableLine222" nowrap>苏大科技〔2026〕48号</td>
+          <td  class="listTableLine222"><a target="_blank" id="a_16" style="cursor:hand;" href="/defaultroot/public/download/download.jsp?verifyCode=EB27D9DBBBFileName00&FileName=1794987153928_last.pdf&name=%E5%85%B3%E4%BA%8E%E8%8B%8F%E5%B7%9E%E5%A4%A7%E5%AD%A6%E6%9C%BA%E5%99%A8%E4%BA%BA%E4%B8%8E%E5%BE%AE%E7%B3%BB%E7%BB%9F%E7%A0%94%E7%A9%B6%E4%B8%AD%E5%BF%83%E6%9C%89%E5%85%B3%E4%BA%BA%E5%91%98%E4%BB%BB%E5%85%8D%E7%9A%84%E9%80%9A%E7%9F%A5.pdf&path=information" onclick="javascript:this.style.color='#666666';document.cookie='XSWJ40969120=40969120';" title="关于苏州大学机器人与微系统研究中心有关人员任免的通知">关于苏州大学机器人与微系统研究中心有关人员任免的通知</a></td>
+          <td  class="listTableLine222" align="center">李玉</td>
+		  <script language="javascript">
+		   //document.getElementById("a_16").href=encodeURI("/defaultroot/download.jsp?verifyCode=EB27D9DBBBFileName00&FileName=关于苏州大学机器人与微系统研究中心有关人员任免的通知.pdf&name=1794987153928_last.pdf&path=information");
+		  </script>
+        </TR>
+		   
+     
+
+				
+
+
+	
+		 <TR style="FONT-WEIGHT: normal;">
+          <td  class="listTableLine222" align="center" nowrap>2026-11-19</td>
+		  <td  class="listTableLine222" nowrap>苏大科技〔2026〕47号</td>
+          <td  class="listTableLine222"><a target="_blank" id="a_17" style="cursor:hand;" href="/defaultroot/public/download/download.jsp?verifyCode=AEB4D1705EFileName00&FileName=1794969535818_last.pdf&name=%E5%85%B3%E4%BA%8E%E6%88%90%E7%AB%8B%E8%8B%8F%E5%B7%9E%E5%A4%A7%E5%AD%A6-%E5%A4%AA%E4%BB%93%E5%B8%82%E7%AC%AC%E4%B8%80%E4%BA%BA%E6%B0%91%E5%8C%BB%E9%99%A2%E8%84%82%E4%BB%A3%E8%B0%A2%E7%B4%8A%E4%B9%B1%E4%B8%8E%E7%A5%9E%E7%BB%8F%E7%B3%BB%E7%BB%9F%E7%96%BE%E7%97%85%E5%8D%8F%E5%90%8C%E5%88%9B%E6%96%B0%E4%B8%AD%E5%BF%83%E5%92%8C%E4%BA%BA%E5%91%98%E8%81%98%E4%BB%BB%E7%9A%84%E9%80%9A%E7%9F%A5.pdf&path=information" onclick="javascript:this.style.color='#666666';document.cookie='XSWJ40969103=40969103';" title="关于成立苏州大学-太仓市第一人民医院脂代谢紊乱与神经系统疾病协同创新中心和人员聘任的通知">关于成立苏州大学-太仓市第一人民医院脂代谢紊乱与神经系统疾病协同创新中心和人员聘...</a></td>
+          <td  class="listTableLine222" align="center">李玉</td>
+		  <script language="javascript">
+		   //document.getElementById("a_17").href=encodeURI("/defaultroot/download.jsp?verifyCode=AEB4D1705EFileName00&FileName=关于成立苏州大学-太仓市第一人民医院脂代谢紊乱与神经系统疾病协同创新中心和人员聘任的通知.pdf&name=1794969535818_last.pdf&path=information");
+		  </script>
+        </TR>
+		   
+     
+
+				
+
+
+	
+		 <TR style="FONT-WEIGHT: normal;">
+          <td  class="listTableLine222" align="center" nowrap>2026-11-19</td>
+		  <td  class="listTableLine222" nowrap>苏大科技〔2026〕46号</td>
+          <td  class="listTableLine222"><a target="_blank" id="a_18" style="cursor:hand;" href="/defaultroot/public/download/download.jsp?verifyCode=7BB3EF8DE4FileName00&FileName=1794986945371_last.pdf&name=%E5%85%B3%E4%BA%8E%E8%8B%8F%E5%B7%9E%E5%A4%A7%E5%AD%A6%E5%BF%83%E8%A1%80%E7%AE%A1%E7%97%85%E7%A0%94%E7%A9%B6%E6%89%80%E6%9C%89%E5%85%B3%E4%BA%BA%E5%91%98%E4%BB%BB%E5%85%8D%E7%9A%84%E9%80%9A%E7%9F%A5.pdf&path=information" onclick="javascript:this.style.color='#666666';document.cookie='XSWJ40968723=40968723';" title="关于苏州大学心血管病研究所有关人员任免的通知">关于苏州大学心血管病研究所有关人员任免的通知</a></td>
+          <td  class="listTableLine222" align="center">李玉</td>
+		  <script language="javascript">
+		   //document.getElementById("a_18").href=encodeURI("/defaultroot/download.jsp?verifyCode=7BB3EF8DE4FileName00&FileName=关于苏州大学心血管病研究所有关人员任免的通知.pdf&name=1794986945371_last.pdf&path=information");
+		  </script>
+        </TR>
+		   
+     
+
+				
+
+
+	
+		 <TR style="FONT-WEIGHT: normal;">
+          <td  class="listTableLine222" align="center" nowrap>2026-11-19</td>
+		  <td  class="listTableLine222" nowrap>苏大委〔2026〕172号</td>
+          <td  class="listTableLine222"><a target="_blank" id="a_19" style="cursor:hand;" href="/defaultroot/public/download/download.jsp?verifyCode=11FA3555FEFileName00&FileName=1794305169500_last.pdf&name=%E5%85%B3%E4%BA%8E%E5%81%9A%E5%A5%BD%E6%8F%90%E5%90%8D%E6%8E%A8%E8%8D%90%E5%92%8C%E5%8D%8F%E5%95%86%E7%A1%AE%E5%AE%9A%E5%8C%BA%E4%BA%BA%E5%A4%A7%E4%BB%A3%E8%A1%A8%E5%80%99%E9%80%89%E4%BA%BA%E5%B7%A5%E4%BD%9C%E7%9A%84%E6%84%8F%E8%A7%81.pdf&path=information" onclick="javascript:this.style.color='#666666';document.cookie='XSWJ40968266=40968266';" title="关于做好提名推荐和协商确定区人大代表候选人工作的意见">关于做好提名推荐和协商确定区人大代表候选人工作的意见</a></td>
+          <td  class="listTableLine222" align="center">黄雪彬</td>
+		  <script language="javascript">
+		   //document.getElementById("a_19").href=encodeURI("/defaultroot/download.jsp?verifyCode=11FA3555FEFileName00&FileName=关于做好提名推荐和协商确定区人大代表候选人工作的意见.pdf&name=1794305169500_last.pdf&path=information");
+		  </script>
+        </TR>
+		   
+     
+
+				
+
+
+	
+		 <TR style="FONT-WEIGHT: normal;">
+          <td  class="listTableLine222" align="center" nowrap>2026-11-18</td>
+		  <td  class="listTableLine222" nowrap>苏大任〔2026〕93号</td>
+          <td  class="listTableLine222"><a target="_blank" id="a_20" style="cursor:hand;" href="/defaultroot/public/download/download.jsp?verifyCode=3D4B3796DBFileName00&FileName=1793839737316_last.pdf&name=%E5%85%B3%E4%BA%8E%E8%8A%AE%E9%9B%AA%E5%90%8C%E5%BF%97%E4%BB%BB%E8%81%8C%E7%9A%84%E9%80%9A%E7%9F%A5.pdf&path=information" onclick="javascript:this.style.color='#666666';document.cookie='XSWJ40965859=40965859';" title="关于芮雪同志任职的通知">关于芮雪同志任职的通知</a></td>
+          <td  class="listTableLine222" align="center">黄雪彬</td>
+		  <script language="javascript">
+		   //document.getElementById("a_20").href=encodeURI("/defaultroot/download.jsp?verifyCode=3D4B3796DBFileName00&FileName=关于芮雪同志任职的通知.pdf&name=1793839737316_last.pdf&path=information");
+		  </script>
+        </TR>
+		   
+     
+
+		
+
+</table>
+
+
+
+
+<script>
+ function open_tz(id){
+   window.open('/defaultroot/gov/info_view_my.jsp?whir_new_verifyCode=1&editId='+id,'','');
+   //alert(document.cookie);
+ }
+
+ function searchT(){
+	 var title="";
+  var s_date=document.all.s_date.value;
+   var e_date=document.all.e_date.value;
+   var f_org=document.all.f_org.value;
+   var all_text=document.all.all_text.value;
+   var tt = document.all.tt.value;
+   var type="2";
+	if(type==1){
+	 title="校内通知";
+	}else if(type==2){title="学校发文";}else if(type==3){title="学术报告";}else if(type==4){title="历史通知发文";}else if(type==5){title="帮助";}
+
+   location.href="/defaultroot/SInformAction.do?action=init&type="+type+"&title="+title+"&tt="+tt+"&s_date="+s_date+"&e_date="+e_date+"&f_org="+f_org+"&all_text="+all_text;
+ }
+</script>
+<style>
+html,body{ height:100%; padding:0px;}
+.listTableLine222{
+    height:25px;
+
+}
+
+#MainMenuFrame{
+ background-image:url(images/logo_bg.gif);
+  background-position:top; background-repeat:repeat-x;
+}
+/*基本标签样式*/
+td,div,p,span,option,label,li{
+	font-size:12px;	
+	font-family:"宋体",Arial;
+}
+ul,li{ margin:0px; padding:0px;}
+
+form{
+  margin:0px; padding:0px;
+}
+img{ border:0px;}
+
+/*基本链接样式*/
+img{ border:0px;}
+a{
+	font-size:12px;
+	color:blue;
+	text-decoration:none;
+}
+
+a:hover{
+	color:#ff0000;
+	text-decoration:none;
+}
+
+.PopMenu{
+  border:1px solid #67A0D9;
+  background-color:#F3F7FC;
+
+}
+</style>
+<table width="100%" border="0" cellpadding="0" cellspacing="0" class="pagebar">
+	<tr style="height:30px;FONT-WEIGHT: normal; COLOR: green; BACKGROUND-COLOR: lightgrey">
+		<td>
+                       
+
+                
+                    
+                    
+                    
+                    
+                    
+                    
+                    
+                    
+                        
+                    
+                    
+                    
+                         <a href="/defaultroot/SInformAction.do?action=init&type=2&pager.offset=20"><nobr> 下页 </nobr></a>
+                    
+                    
+                        
+                         <a href="/defaultroot/SInformAction.do?action=init&type=2&pager.offset=7540"><nobr> 尾页&nbsp;&nbsp;</nobr></a>
+                         
+                    
+                    
+                    
+                        
+                        <span class="curPage">1</span>
+                        
+                    
+                        
+                        <a href="/defaultroot/SInformAction.do?action=init&type=2&pager.offset=20">2</a>
+                        
+                    
+                        
+                        <a href="/defaultroot/SInformAction.do?action=init&type=2&pager.offset=40">3</a>
+                        
+                    
+                        
+                        <a href="/defaultroot/SInformAction.do?action=init&type=2&pager.offset=60">4</a>
+                        
+                    
+                        
+                        <a href="/defaultroot/SInformAction.do?action=init&type=2&pager.offset=80">5</a>
+                        
+                    
+                        
+                        <a href="/defaultroot/SInformAction.do?action=init&type=2&pager.offset=100">6</a>
+                        
+                    
+                        
+                        <a href="/defaultroot/SInformAction.do?action=init&type=2&pager.offset=120">7</a>
+                        
+                    
+                        
+                        <a href="/defaultroot/SInformAction.do?action=init&type=2&pager.offset=140">8</a>
+                        
+                    
+                    
+                        <a href="/defaultroot/SInformAction.do?action=init&type=2&pager.offset=160"><img src="/defaultroot/images/nextpage.gif" border=0></a>
+                    
+                    
+                        
+                        &nbsp;&nbsp;第&nbsp;<font color="red">1</font>/378&nbsp;页
+                       共&nbsp;7547&nbsp;条记录&nbsp;&nbsp;
+                    
+                    
+                    
+                    
+					
+
+		</td>
+	</tr>
+</table>
+
+</table>
+</td></tr>
+<tr valign="top"><td align=right><br></td></tr>
+</table><br>
+<font size="2">
+<input name="C" value="" type=hidden></font>
+<input name="DBPATH" value="/keryec/bulletin.nsf" type="hidden">
+</form>
+</body>
+</html>
+
