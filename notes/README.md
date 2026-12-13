@@ -5,7 +5,7 @@
 | 子级目录 | 项目范围 |
 | :--- | :--- |
 | `framework` | `cera` 极简通用异步插件与三元正交通讯框架（`cera/`、`pyproject.toml`、`tests/`：CLI `-m` 启动入口、Profile `cera.yaml` 与 `module/` 动态加载、加载期配置读取 `module_config`/`profile_config`、按模块划分的数据目录 `module_data_dir`、`evsys`/`evin`/`evout` 三事件总线、`add_event` 显式事件注册与 64 位位掩码路由、优先级调度管道、泛型事件信封、`add_*` 回调注册 API，以及 `add_provider`/`require` 请求响应服务与 `add_host`/`connect` 全双工长连接机制） |
-| `cea` | `cea` Profile 实例（`cea/`：`cera.yaml` 配置、`data/` 数据目录约定及 `cea/module/*` 适配器与业务功能模块，如 `console` 本地终端 `input` 入口、TUI 与 `verbose` 动态观测 handler 模块、`qq_message_botpy` 官方 QQ 群聊/C2C 消息适配器模块及 QQ 机器人业务模块） |
+| `cea` | `cea` Profile 实例（`cea/`：`cera.yaml` 配置、`data/` 数据目录约定及 `cea/module/*` 适配器与业务功能模块，如 `clock` 定时 Tick 信号模块、`console` 本地终端 `input` 入口、TUI 与 `verbose` 动态观测 handler 模块、`dsh_acp` 远程 ACP HTTP/WebSocket 客户端模块、`qq_message_botpy` 官方 QQ 群聊/C2C 消息适配器模块及 QQ 机器人业务模块） |
 
 ---
 
