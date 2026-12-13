@@ -5,9 +5,76 @@ modules:
       - "qq.**"       # 无前缀默认监听 Bus.IN（qq.message.group / qq.message.c2c 等）
       - "out:qq.**"   # 显式监听 Bus.OUT（qq.send.group / qq.send.c2c 等）
 
+  clock:
+    # 定时 Tick 事件源：按周期发布两段事件 "clock.<name>"，下游用
+    # cera.add_handler("clock.*", ...) 或 "clock.<name>" 订阅。
+    bus: "in"                        # 默认 "in"（Bus.IN）；可选 "sys"（Bus.SYS）
+    timezone: "local"                # "local" | "UTC" | IANA 名称（如 "Asia/Shanghai"）
+    include_defaults: true           # 默认启用内置 second / minute / hour 三条墙钟对齐 tick
+    ticks:
+      # 简写形式：<name>: <时长>，等价于
+      # { interval: <时长>, aligned: false, fire_immediately: false, enabled: true }
+      # 时长支持秒数或 "500ms" / "1.5s" / "5m" / "1h" / "1d"（下限 50ms）。
+      heartbeat: "30s"               # -> 事件 "clock.heartbeat"
+      poll_5m: "5m"                  # -> 事件 "clock.poll_5m"
+
+      # 完整对象形式
+      report_15m:
+        interval: "15m"
+        aligned: true                # true：对齐墙钟整周期边界（xx:00/15/30/45:00）
+        fire_immediately: false      # true：启动后立即发射第 1 次 tick（seq=1）
+        enabled: true                # false：不注册事件也不调度
+        # bus: "sys"                 # 可选：覆盖模块级 bus
+
+      # 覆盖 / 单独禁用内置默认 tick（仅在 include_defaults: true 时生效）
+      # second:
+      #   enabled: false             # 仅关闭 clock.second，保留 minute 与 hour
+      # minute:
+      #   aligned: false             # 保留默认 interval=60s，改为非对齐调度
+
   qq_message_botpy:
     appid: ""                        # 留空时回退读取环境变量 CEA_QQ_BOTPY_APPID
     secret: ""                       # 留空时回退读取环境变量 CEA_QQ_BOTPY_SECRET
     on_missing_credentials: "skip"   # "skip"（缺失凭证打 WARNING 并跳过网关）| "error"（立即报错）
     is_sandbox: false                # true 时接入沙箱网关 sandbox.api.sgroup.qq.com
     timeout: 10                      # BotHttp 请求超时时间（正整数，单位：秒）
+
+  dsh_acp:
+    # 远程 dsh（DeepSeek Harness）ACP 客户端：按 url scheme 自动选择
+    # Streamable HTTP（http:// / https://）或 WebSocket（ws:// / wss://）。
+    # 依赖可选分组：pip install -e ".[dsh-acp]"
+    url: ""                          # 留空回退环境变量 CEA_DSH_ACP_URL；启用时通常必填
+    token: ""                        # 可选 Bearer Token；留空回退环境变量 CEA_DSH_ACP_TOKEN
+    headers: {}                      # 可选附加请求头；未显式含 Authorization 时自动注入 Bearer
+
+    # 传输选项（仅对相应 scheme 生效）
+    http2: true                      # 仅 http/https：是否启用 HTTP/2
+    verify_tls: true                 # 仅 https：true | false | CA 证书路径（wss 下非默认值仅告警）
+    connect_timeout: 10.0            # 建连/连接池超时秒数（正数）
+    write_timeout: 30.0              # 仅 http/https：请求写超时秒数（正数）
+
+    # 启动与重连策略
+    on_missing_url: "skip"           # 未配置 url 时："skip"（告警跳过）| "error"（立即报错）
+    connect_on_startup: true         # true：启动期建连；false：首次调用时懒连接
+    on_connect_error: "warn"         # 启动建连失败："warn"（记录后继续）| "error"（中止启动）
+    auto_reconnect: true             # 断连后指数退避自动重连
+    reconnect_delay: 3.0             # 初始重连退避秒数（正数）
+    reconnect_max_delay: 60.0        # 最大重连退避秒数（>= reconnect_delay）
+
+    # ACP 协议与会话默认参数
+    init_timeout: 20.0               # initialize 握手超时秒数（正数）
+    prompt_timeout: 300.0            # dsh/prompt 默认超时秒数（正数；null 表示不设超时）
+    shutdown_timeout: 5.0            # 优雅断开超时秒数（正数）
+    default_cwd: "."                 # session/new 与 session/resume 默认远端 cwd
+    default_model: ""                # 新建会话后默认设置的 model（空串沿用服务端默认）
+    default_reasoning_effort: ""     # "" | "off" | "low" | "high" | "max"
+
+    # 权限审批与可观测性
+    permission_policy: "reject"      # "reject" | "allow_once" | "allow_always" | "cancel" | "delegate"
+    permission_provider: ""          # permission_policy="delegate" 时必填的 Provider URL（如 "guard/dsh/permission"）
+    permission_timeout: 60.0         # delegate 等待外部决策的超时秒数（正数）
+    permission_fallback: "reject"    # delegate 失败/超时/未注册时的回退策略："reject" | "cancel" | "allow_once" | "allow_always"
+    publish_updates: true            # 是否把 session/update 发布到 Bus.IN 的 dsh.update.* 事件
+
+    # 可选控制台调试命令（默认关闭；依赖 console 模块注册 "console.input"）
+    console_commands: false          # true 时注册 /dsh help|status|reconnect|new|sessions|use|close|cancel|ask

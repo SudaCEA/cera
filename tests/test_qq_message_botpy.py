@@ -138,8 +138,16 @@ def test_module_registers_events_and_resources() -> None:
     ):
         assert resource_id in registry.resource_ids
 
-    assert registry.providers == {}
-    assert registry.hosts == {}
+    # The QQ adapter itself contributes no point-to-point endpoints; other
+    # profile modules (e.g. dsh_acp) may register their own.
+    assert all(
+        entry.module != "qq_message_botpy"
+        for entry in registry.providers.values()
+    )
+    assert all(
+        entry.module != "qq_message_botpy"
+        for entry in registry.hosts.values()
+    )
 
 
 def test_package_import_is_safe_outside_load_context() -> None:
