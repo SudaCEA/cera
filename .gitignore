@@ -22,3 +22,6 @@ cea/cera.yaml
 # Profile runtime persistent data
 cea/data/*
 !cea/data/.gitkeep
+
+# Local reference repositories & scratch tools
+.local/
